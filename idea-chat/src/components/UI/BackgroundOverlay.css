@@ -1,0 +1,34 @@
+.background-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-primary);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+  transition: var(--transition);
+}
+
+.background-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(2px);
+}
+
+body.theme-light .background-overlay::before {
+  background: rgba(248, 250, 252, 0.8);
+}
+
+body.theme-colorful-blue .background-overlay::before,
+body.theme-colorful-green .background-overlay::before,
+body.theme-colorful-purple .background-overlay::before {
+  background: rgba(0, 0, 0, 0.4);
+}
